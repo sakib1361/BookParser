@@ -27,7 +27,7 @@ namespace ParserEngine.Engine
         {
             var element = GetElement(document, parser, parserType, pos);
             if (element != null)
-                return element.GetAttribute("src");
+                return element.GetAttribute("data-src");
             else return null;
         }
 

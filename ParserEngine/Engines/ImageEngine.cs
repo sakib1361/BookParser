@@ -86,6 +86,13 @@ namespace DesktopParser.Engine
 
         internal async Task<string> Parse(string name, string author, string imgElement)
         {
+            if(imgElement.StartsWith("data:"))
+            {
+                var commaIndex = imgElement.IndexOf(',');
+                var base64 = imgElement.Substring(commaIndex + 1);
+                var b64 = Convert.FromBase64String(base64);
+                return Convert.ToBase64String(b64);
+            }
             if (!string.IsNullOrEmpty(imgElement))
             {
                 using var client = new HttpClient();
